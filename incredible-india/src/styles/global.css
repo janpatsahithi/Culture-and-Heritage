@@ -1,0 +1,256 @@
+/* --- 0. CSS Variables (Reference UI Palette & Spacing) --- */
+@import 'leaflet/dist/leaflet.css';
+:root {
+    --color-primary-text: #303030; 
+    --color-secondary: #FF6600; 
+    --color-accent: #CD7F32; 
+    --color-button-primary: #FFB317; 
+    --color-background-soft: #FDF5E6; 
+    --color-text-light: #555;
+    
+    --shadow-lift: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.04);
+    --space-sm: 10px;
+    --space-md: 20px;
+    --space-lg: 40px;
+}
+
+/* --- 1. Global Resets & Typography --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif; 
+    background: linear-gradient(180deg, var(--color-background-soft) 0%, white 40%); 
+    color: var(--color-text-light);
+    line-height: 1.7; 
+}
+
+h1, h2, h3 { 
+    font-family: 'Georgia', serif; 
+    color: var(--color-primary-text); 
+    margin-top: 0;
+}
+h1 { font-size: 3.5em; margin-bottom: var(--space-md); }
+h2 { font-size: 2.5em; margin-bottom: var(--space-md); }
+h3 { font-size: 1.8em; margin-bottom: var(--space-sm); }
+
+/* CRITICAL LINK RESET: Ensure all <a> tags globally have no underline */
+a {
+    text-decoration: none !important;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+/* Buttons and Links (Soft, Rounded, High Contrast) */
+button, .btn-primary {
+    padding: 14px 30px; 
+    border: 1px solid transparent;
+    border-radius: 30px; 
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: var(--space-lg);
+}
+.btn-primary:hover {
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15); 
+}
+
+/* --- 2. Navigation Bar (Navbar.jsx) --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-md) 80px; 
+    background-color: white; 
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); 
+    border-bottom: none; 
+    color: var(--color-primary-text);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-logo {
+    font-size: 26px; 
+    font-weight: bold;
+    color: var(--color-primary-text);
+}
+.navbar-logo span { color: var(--color-secondary); }
+
+/* New Compact Links Container */
+.navbar-links-compact {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg); 
+    color: var(--color-text-light);
+    margin-right: var(--space-md);
+}
+
+/* FINAL & CLEAN Link Style (Targets the actual link element in the Navbar) */
+.navbar-links-compact a { 
+    color: var(--color-text-light);
+    padding: 5px 0;
+    text-transform: capitalize; 
+    font-size: 1em;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar-links-compact a:hover { color: var(--color-secondary); }
+
+/* Styles for the icons within the links */
+.navbar-links-compact a span {
+    color: var(--color-primary-text);
+    transition: color 0.3s ease;
+}
+
+.navbar-links-compact a:hover span { color: var(--color-secondary); }
+
+/* Auth Button Fixes */
+.navbar-auth-btn {
+    background-color: var(--color-button-primary); 
+    color: var(--color-primary-text);
+    margin-left: var(--space-lg);
+    border: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    box-shadow: none;
+}
+.navbar-auth-btn:hover { background-color: #ffc957; }
+
+
+/* --- 3. Homepage (Home.jsx) --- */
+.hero-section {
+    position: relative;
+    height: 70vh;
+    padding-top: 5vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--color-text-light);
+    background: transparent;
+}
+
+.hero-title-main { margin-bottom: var(--space-md); }
+.hero-description { margin-bottom: var(--space-lg); }
+.hero-cta-group { margin-top: var(--space-lg); }
+.hero-cta-primary { margin-top: 0; }
+.hero-cta-secondary { margin-top: 0; }
+
+.features-section, .events-section {
+    padding: 80px; 
+    text-align: center;
+}
+
+.features-section { background-color: white; }
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px; 
+    margin-top: var(--space-lg);
+}
+
+.feature-card {
+    padding: 40px 25px; 
+    border-radius: 12px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.4s ease;
+    border-bottom: 5px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lift);
+    border-bottom: 5px solid var(--color-secondary); 
+}
+
+/* --- 4. Content Sections & Cards (General) --- */
+.tours-container, .workshops-container, .marketplace-container, .gamification-container {
+    padding: 60px 80px; 
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.tours-filter-bar, .marketplace-filter-bar {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: 45px; 
+    padding: var(--space-md) var(--space-lg);
+    background-color: white; 
+    border: 1px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.tours-select, .marketplace-select {
+    padding: 12px 18px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    outline-color: var(--color-secondary);
+}
+
+/* CRITICAL: FORCING SIDE-BY-SIDE CARD LAYOUT */
+.tour-grid, .workshop-grid, .market-grid, .quiz-grid {
+    display: grid;
+    /* Forces columns between 350px and full space, ensuring side-by-side display */
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); 
+    gap: 35px;
+    margin-top: 40px; 
+}
+
+/* --- Tour Card (TourCard.jsx) --- */
+.tour-card {
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Crucial for images */
+}
+
+.tour-card-content {
+    padding: var(--space-md);
+}
+
+.tour-card-image {
+    width: 100%;
+    height: 220px; 
+    object-fit: cover;
+}
+
+.tour-card-category {
+    background-color: var(--color-background-soft); 
+    color: var(--color-secondary); 
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* --- 5. Other Components (Workshop, Marketplace, Quiz) --- */
+.workshop-header { padding: var(--space-md); }
+.workshop-content { padding: var(--space-md); }
+.workshop-register-btn { margin-top: var(--space-md); }
+
+.item-card-price { margin: var(--space-sm) 0 var(--space-md); }
+.item-card-buy-btn { background-color: var(--color-secondary); }
+
+.quiz-card { border-left: 5px solid var(--color-accent); }
+.quiz-card:hover { border-left: 5px solid var(--color-secondary); }
+
+.active-quiz-box { padding: 40px; margin-top: 30px; }
+.answer-option:hover { border-color: var(--color-accent); }
+.leaderboard-box { margin-top: 40px; }
+
+
+/* --- 6. Aesthetic Utilities and Animations --- */
+button:focus, .btn-primary:focus, .navbar-link:focus, .tours-select:focus {
+    outline: 2px solid var(--color-secondary); 
+    outline-offset: 2px;
+}
+.tour-card:hover, .quiz-card:hover {
+    transform: perspective(1000px) rotateX(1deg) translateY(-5px); 
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+.skeleton-loader { animation: pulse 1.5s infinite ease-in-out; background-color: #e0e0e0; border-radius: 8px; }
